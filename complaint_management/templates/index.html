@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<a href="/add/">Add Complaint</a>
+
+<ul>
+{% for c in complaints %}
+    <li>
+        <b>{{ c.title }}</b> - {{ c.description }} 
+        [{{ c.priority }} | {{ c.status }}]
+        {% if c.status == "Pending" %}
+            <a href="/resolve/{{ c.id }}/">Resolve</a>
+        {% endif %}
+    </li>
+{% endfor %}
+</ul>
+
+{% endblock %}
